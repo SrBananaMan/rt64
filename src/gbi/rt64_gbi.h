@@ -27,6 +27,7 @@ namespace RT64 {
         F3DZEX2,
         S2DEX,
         S2DEX2,
+        L3DEX,
         L3DEX2,
         Count
     };
