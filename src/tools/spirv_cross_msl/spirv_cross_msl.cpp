@@ -4,6 +4,7 @@
 #include <vector>
 #include <regex>
 #include <sstream>
+#include <string_view>
 
 static std::vector<uint32_t> read_spirv_file_stdin() {
 #ifdef _WIN32
@@ -110,8 +111,8 @@ std::string pad_descriptor_sets(const std::string& source) {
 }
 
 int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        std::cerr << "Usage: " << argv[0] << " <input.spv> <output.metal>\n";
+    if (argc != 3 && argc != 4) {
+        std::cerr << "Usage: " << argv[0] << " <input.spv> <output.metal> [ios]\n";
         return 1;
     }
 
@@ -127,6 +128,11 @@ int main(int argc, char* argv[]) {
         // Configure MSL options
         spirv_cross::CompilerMSL::Options msl_options;
         msl_options.msl_version = spirv_cross::CompilerMSL::Options::make_msl_version(2, 1);
+        if (argc == 4 && std::string_view(argv[3]) == "ios") {
+            msl_options.platform = spirv_cross::CompilerMSL::Options::iOS;
+            // iOS requires Tier 2 to use writable textures in argument buffers.
+            msl_options.argument_buffers_tier = spirv_cross::CompilerMSL::Options::ArgumentBuffersTier::Tier2;
+        }
         msl_options.argument_buffers = true;
         msl_options.texture_buffer_native = true;
         msl_options.enable_decoration_binding = true;

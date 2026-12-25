@@ -6,7 +6,9 @@
 
 #include <cassert>
 
+#if !IOS
 #include <nfd.h>
+#endif
 
 #if defined(__APPLE__)
 #   include "apple/rt64_apple.h"
@@ -17,6 +19,13 @@ namespace RT64 {
 
     std::atomic<bool> FileDialog::isOpen = false;
 
+#if IOS
+    void FileDialog::initialize() {}
+    void FileDialog::finish() {}
+    void FileDialog::getDirectoryPath(const Callback &callback) { callback({}); }
+    void FileDialog::getOpenFilename(const std::vector<FileFilter> &, const Callback &callback) { callback({}); }
+    void FileDialog::getSaveFilename(const std::vector<FileFilter> &, const Callback &callback) { callback({}); }
+#else
     void FileDialog::initialize() {
         NFD_Init();
     }
@@ -98,4 +107,5 @@ namespace RT64 {
         isOpen = false;
 
     }
+#endif
 };

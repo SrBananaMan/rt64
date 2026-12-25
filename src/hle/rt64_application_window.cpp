@@ -152,6 +152,10 @@ namespace RT64 {
 #   elif defined(__linux__)
         windowHandle.display = wmInfo.info.x11.display;
         windowHandle.window = wmInfo.info.x11.window;
+#   elif IOS
+        windowHandle.window = wmInfo.info.uikit.window;
+        SDL_MetalView view = SDL_Metal_CreateView(sdlWindow);
+        windowHandle.view = SDL_Metal_GetLayer(view);
 #   elif defined(__APPLE__)
         windowHandle.window = sdlWindow;
         SDL_MetalView view = SDL_Metal_CreateView(sdlWindow);
